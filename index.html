@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menka Ahlawat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg:        #1e1a1e;
+            --bg-light:  #252025;
+            --border:    #2e2a2e;
+            --text:      #f2ece8;
+            --text-mid:  #a09898;
+            --text-dim:  #6b6468;
+            --accent:    #b87355;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Jost', sans-serif;
+            font-weight: 300;
+            line-height: 1.8;
+            font-size: clamp(15px, 1.5vw, 17px);
+        }
+
+        /* Noise texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            opacity: 0.035;
+            pointer-events: none;
+            z-index: 999;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            background-size: 200px 200px;
+        }
+
+        /* ── Navigation ── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: clamp(1rem, 2vw, 1.4rem) clamp(1.5rem, 5vw, 4rem);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            background: rgba(30, 26, 30, 0.82);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-name {
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.02em;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: clamp(1.5rem, 3vw, 2.5rem);
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-mid);
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 400;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+
+        /* ── Layout wrapper ── */
+        .wrapper {
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 0 clamp(1.5rem, 5vw, 4rem);
+        }
+
+        section { padding: clamp(5rem, 10vw, 7rem) 0; }
+
+        .section-divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 0 clamp(1.5rem, 5vw, 4rem);
+        }
+
+        /* ── Hero ── */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: clamp(7rem, 15vw, 11rem);
+        }
+
+        .hero-content {
+            opacity: 0;
+            transform: translateY(22px);
+            animation: fadeUp 0.9s ease forwards 0.15s;
+        }
+
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-statement {
+            font-size: clamp(1.35rem, 3.2vw, 2.3rem);
+            font-weight: 300;
+            line-height: 1.55;
+            max-width: 820px;
+            margin-bottom: 2.8rem;
+            color: var(--text);
+        }
+
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            border: 1px solid var(--border);
+            border-radius: 2rem;
+            padding: 0.28rem 0.85rem;
+            font-size: 0.75rem;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            color: var(--text-mid);
+            text-transform: uppercase;
+        }
+
+        /* ── Section label ── */
+        .section-label {
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 3rem;
+        }
+
+        /* ── About ── */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: clamp(2.5rem, 5vw, 5rem);
+            align-items: start;
+        }
+
+        .about-bio p {
+            color: var(--text-mid);
+            margin-bottom: 1.4rem;
+            line-height: 1.9;
+        }
+
+        .about-bio p:last-child { margin-bottom: 0; }
+
+        .about-meta { display: flex; flex-direction: column; gap: 2rem; }
+
+        .meta-label {
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 0.55rem;
+        }
+
+        .meta-items { list-style: none; display: flex; flex-direction: column; gap: 0.32rem; }
+
+        .meta-items li {
+            font-size: 0.875rem;
+            color: var(--text-mid);
+            line-height: 1.55;
+        }
+
+        .meta-items li strong {
+            color: var(--text);
+            font-weight: 400;
+        }
+
+        /* ── Work — expandable cards ── */
+        .cards {
+            display: flex;
+            flex-direction: column;
+            border-top: 1px solid var(--border);
+        }
+
+        .card { border-bottom: 1px solid var(--border); }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 1.8rem 0;
+            cursor: pointer;
+            gap: 1.2rem;
+        }
+
+        .card-header:hover .card-title { color: var(--accent); }
+
+        .card-meta { flex: 1; }
+
+        .card-org {
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 0.4rem;
+        }
+
+        .card-title {
+            font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+            font-weight: 400;
+            color: var(--text);
+            line-height: 1.45;
+            transition: color 0.2s;
+        }
+
+        .card-date {
+            font-size: 0.78rem;
+            color: var(--text-dim);
+            white-space: nowrap;
+            padding-top: 0.25rem;
+            flex-shrink: 0;
+        }
+
+        .card-toggle {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dim);
+            transition: transform 0.3s ease, color 0.2s;
+            margin-top: 0.1rem;
+        }
+
+        .card.open .card-toggle {
+            transform: rotate(45deg);
+            color: var(--accent);
+        }
+
+        .card-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.45s ease;
+        }
+
+        .card.open .card-body { max-height: 1200px; }
+
+        .card-content {
+            padding-bottom: 2.2rem;
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        .card-description {
+            color: var(--text-mid);
+            font-size: 0.92rem;
+            line-height: 1.9;
+        }
+
+        .card-description p { margin-bottom: 1rem; }
+        .card-description p:last-child { margin-bottom: 0; }
+
+        .card-findings {
+            background: var(--bg-light);
+            border-radius: 6px;
+            padding: 1.2rem 1.4rem;
+            border: 1px solid var(--border);
+        }
+
+        .findings-label {
+            font-size: 0.62rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.9rem;
+        }
+
+        .findings-list { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+
+        .findings-list li {
+            font-size: 0.83rem;
+            color: var(--text-mid);
+            padding-left: 1.1rem;
+            position: relative;
+            line-height: 1.55;
+        }
+
+        .findings-list li::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        /* ── Tools ── */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+        }
+
+        .tool-card {
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: clamp(1.4rem, 2.5vw, 1.8rem);
+            text-decoration: none;
+            display: block;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .tool-card:hover {
+            border-color: var(--accent);
+            background: var(--bg-light);
+        }
+
+        .tool-tag {
+            font-size: 0.62rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+        }
+
+        .tool-name {
+            font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+            font-weight: 400;
+            color: var(--text);
+            margin-bottom: 0.75rem;
+            line-height: 1.45;
+        }
+
+        .tool-desc {
+            font-size: 0.86rem;
+            color: var(--text-mid);
+            line-height: 1.75;
+        }
+
+        .tool-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-top: 1.2rem;
+            font-size: 0.75rem;
+            font-weight: 400;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        /* ── Contact ── */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: clamp(2.5rem, 5vw, 5rem);
+            align-items: start;
+        }
+
+        .contact-text p {
+            color: var(--text-mid);
+            line-height: 1.9;
+            font-size: 0.95rem;
+        }
+
+        .contact-text p + p { margin-top: 1.2rem; }
+
+        .contact-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+
+        .link-label {
+            font-size: 0.62rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            display: block;
+            margin-bottom: 0.8rem;
+        }
+
+        .contact-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 400;
+            transition: color 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .contact-links a:hover { color: var(--accent); }
+
+        /* ── Footer ── */
+        footer {
+            padding: 2rem clamp(1.5rem, 5vw, 4rem);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border);
+            max-width: 1060px;
+            margin: 0 auto;
+        }
+
+        footer p { font-size: 0.72rem; color: var(--text-dim); letter-spacing: 0.04em; }
+
+        /* ── Responsive ── */
+        @media (max-width: 860px) {
+            .about-grid,
+            .contact-grid,
+            .card-content,
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card-date { display: none; }
+
+            .about-meta { order: -1; margin-bottom: 0.5rem; }
+        }
+
+        @media (max-width: 600px) {
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ── Navigation ── -->
+<nav>
+    <a href="#hero" class="nav-name">Menka Ahlawat</a>
+    <ul class="nav-links">
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#contact">Say Hello</a></li>
+    </ul>
+</nav>
+
+<!-- ── Hero ── -->
+<div class="wrapper">
+<section id="hero">
+    <div class="hero-content">
+        <p class="hero-statement">
+            I help enterprise clients get lasting value from EHS/ESG software — driving adoption, retention, and growth across complex, high-stakes accounts.
+        </p>
+        <div class="hero-tags">
+            <span class="tag">ESG Strategy</span>
+            <span class="tag">Carbon Management</span>
+            <span class="tag">Materiality Assessment</span>
+            <span class="tag">Sustainable Procurement</span>
+            <span class="tag">Client Success</span>
+            <span class="tag">Indigenous Reconciliation</span>
+            <span class="tag">EPR Policy</span>
+            <span class="tag">Impact Consulting</span>
+        </div>
+    </div>
+</section>
+</div>
+
+<hr class="section-divider">
+
+<!-- ── Tools ── -->
+<div class="wrapper">
+<section id="tools">
+    <p class="section-label">Tools I've Built</p>
+    <div class="tools-grid">
+
+        <a href="https://menkaahlawat00.github.io/EPR_strategy_product/" target="_blank" rel="noopener" class="tool-card">
+            <p class="tool-tag">Extended Producer Responsibility · Packaging Policy · Ontario &amp; Alberta</p>
+            <p class="tool-name">Blue Box EPR — Packaging Swap Calculator</p>
+            <p class="tool-desc">A decision tool for Own Brands and packaging teams to estimate EPR fees and environmental impact when comparing packaging material alternatives. Pre-loaded with 50+ real SKUs, nine material types mapped to recyclability ratings, and 2026 RPRA fee schedules for Ontario and Alberta. Generates plain-language summaries of cost delta, tonnage reduction, and recyclability trade-offs — making regulatory compliance legible to product teams.</p>
+            <span class="tool-link">
+                View tool
+                <svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M1.5 9.5L9.5 1.5M9.5 1.5H3.5M9.5 1.5V7.5"/>
+                </svg>
+            </span>
+        </a>
+
+        <a href="https://pnwcw-sustainabilitytracker.vercel.app/" target="_blank" rel="noopener" class="tool-card">
+            <p class="tool-tag">Event Emissions · GHG Protocol · Carbon Accounting</p>
+            <p class="tool-name">PNW Climate Week — Event CO₂ Emissions Calculator</p>
+            <p class="tool-desc">A tool for event organizers to calculate per-attendee carbon emissions and receive automated sustainability ratings across six impact categories: transportation, venue energy, food service, waste, materials, and promotional items. Built using GHG Protocol and DEFRA 2023 emission factors, with BC Hydro grid-specific data. Supports weekly event aggregation with visual dashboards — designed for PNW Climate Week Vancouver 2026.</p>
+            <span class="tool-link">
+                View tool
+                <svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M1.5 9.5L9.5 1.5M9.5 1.5H3.5M9.5 1.5V7.5"/>
+                </svg>
+            </span>
+        </a>
+
+        <a href="https://menkaahlawat00.github.io/GHG_Dashboard_Practice_Project/" target="_blank" rel="noopener" class="tool-card">
+            <p class="tool-tag">GHG Protocol · Materiality · TCFD · CSRD</p>
+            <p class="tool-name">GHG &amp; Sustainability Disclosure — Practice Project</p>
+            <p class="tool-desc">A six-week sustainability consulting exercise across five simulated clients in manufacturing, food &amp; beverage, construction, retail, and professional services. Covers a data quality audit, an interactive Scope 1/2/3 carbon inventory dashboard, a materiality assessment and reduction roadmap, a progress-tracking dashboard, and a TCFD/CSRD-aligned disclosure narrative.</p>
+            <span class="tool-link">
+                View tool
+                <svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M1.5 9.5L9.5 1.5M9.5 1.5H3.5M9.5 1.5V7.5"/>
+                </svg>
+            </span>
+        </a>
+
+    </div>
+</section>
+</div>
+
+<hr class="section-divider">
+
+<!-- ── About ── -->
+<div class="wrapper">
+<section id="about">
+    <p class="section-label">About</p>
+    <div class="about-grid">
+        <div class="about-bio">
+            <p>
+                I came to sustainability through an unusual path — six years teaching race and gender studies at Delhi University, followed by a move to Canada and a pivot into business. That background shapes how I work: I take the social dimensions of climate seriously, and I know how to translate complex ideas across very different audiences.
+            </p>
+            <p>
+                My MBA at Schulich School of Business (where my team won the 2023 Sustainable Futures Challenge) gave me the frameworks. The work since has made them real — managing an $8M ESG software portfolio at Cority, conducting a double materiality assessment with 600+ stakeholders for Canada's food truck industry, helping a climate tech accelerator think through Indigenous engagement in carbon removal, and building interactive tools that make EPR policy and event emissions legible to the people who need to act on them.
+            </p>
+            <p>
+                I'm based in Vancouver, at the intersection of policy ambition and operational reality, looking for roles where sustainability leadership meets genuine organizational commitment to change.
+            </p>
+        </div>
+        <div class="about-meta">
+            <div>
+                <p class="meta-label">Current</p>
+                <ul class="meta-items">
+                    <li><strong>Open to opportunities</strong> — Vancouver, BC</li>
+                    <li>Sustainability strategy · ESG consulting · Client success in impact software</li>
+                </ul>
+            </div>
+            <div>
+                <p class="meta-label">Past</p>
+                <ul class="meta-items">
+                    <li><strong>Cority Inc</strong> — Customer Success Manager, 2024–2025</li>
+                    <li><strong>MaRS Discovery District</strong> — Climate Fellow, 2024</li>
+                    <li><strong>Canada Games Council</strong> — Corporate Sustainability Intern, 2023</li>
+                    <li><strong>York Sustainable Enterprise Consulting</strong> — Sustainability Consultant, 2023–2024</li>
+                    <li><strong>NGO Waste Warriors</strong> — Digital Media Assistant, 2021</li>
+                    <li><strong>Delhi University</strong> — Assistant Professor, 2016–2022</li>
+                </ul>
+            </div>
+            <div>
+                <p class="meta-label">Education</p>
+                <ul class="meta-items">
+                    <li><strong>MBA (Sustainability)</strong> — Schulich School of Business, York University, 2024</li>
+                    <li>1st Prize, Sustainable Futures Challenge 2023</li>
+                    <li>Team Captain, 3 Case Competitions</li>
+                </ul>
+            </div>
+            <div>
+                <p class="meta-label">Certifications</p>
+                <ul class="meta-items">
+                    <li>Better Buildings Boot Camp — Sustainable Buildings Canada, 2023</li>
+                    <li>Fundamentals of Sustainable Supply Chains — LinkedIn Learning, 2021</li>
+                    <li>Ecology: Ecosystem Dynamics to Conservation — Coursera, 2021</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+</div>
+
+<hr class="section-divider">
+
+<!-- ── Work ── -->
+<div class="wrapper">
+<section id="work">
+    <p class="section-label">Out in the World</p>
+    <div class="cards">
+
+        <!-- Card 1: Cority -->
+        <div class="card">
+            <div class="card-header" onclick="toggleCard(this.parentElement)">
+                <div class="card-meta">
+                    <p class="card-org">Cority Inc · Customer Success</p>
+                    <p class="card-title">Enterprise EHS/ESG Portfolio Management — $8M USD Book of Business</p>
+                </div>
+                <span class="card-date">Apr 2024 – Nov 2025</span>
+                <div class="card-toggle">
+                    <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <line x1="6.5" y1="0" x2="6.5" y2="13"/>
+                        <line x1="0" y1="6.5" x2="13" y2="6.5"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="card-content">
+                    <div class="card-description">
+                        <p>At Cority — one of the leading EHS and ESG software platforms — I owned end-to-end client success for an enterprise portfolio worth approximately $8M USD. The work required balancing the technical demands of software implementation with the human work of sustained organizational relationships.</p>
+                        <p>My focus was on driving product adoption, identifying expansion and repricing opportunities, and managing proactive churn risk. That meant staying close to clients through onboarding, conducting health reviews, running executive business reviews, and keeping renewal cycles on track across a complex enterprise book.</p>
+                        <p>The $250K in incremental revenue generated came through value-based client engagement — identifying operational pain points, connecting them to platform capabilities, and making the case for expanded use. Multiple 5-star reviews cited responsiveness and genuine partnership as differentiators.</p>
+                    </div>
+                    <div class="card-findings">
+                        <p class="findings-label">Key Results</p>
+                        <ul class="findings-list">
+                            <li>~$8M USD enterprise portfolio — renewals, retention, and proactive churn mitigation</li>
+                            <li>$250K USD incremental revenue through expansion and value-based engagement</li>
+                            <li>100% quarterly KPIs across renewals, churn mitigation, and repricing documentation</li>
+                            <li>Multiple 5-star client reviews for responsiveness, expertise, and partnership</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 2: MaRS CDR -->
+        <div class="card">
+            <div class="card-header" onclick="toggleCard(this.parentElement)">
+                <div class="card-meta">
+                    <p class="card-org">MaRS Discovery District · Climate Fellow</p>
+                    <p class="card-title">Indigenous Engagement Strategy for Carbon Removal Technology</p>
+                </div>
+                <span class="card-date">Jan – Apr 2024</span>
+                <div class="card-toggle">
+                    <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <line x1="6.5" y1="0" x2="6.5" y2="13"/>
+                        <line x1="0" y1="6.5" x2="13" y2="6.5"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="card-content">
+                    <div class="card-description">
+                        <p>MaRS is Canada's first non-profit to invest in carbon credits from CDR (carbon dioxide removal) technology. As a Climate Fellow, I researched and authored a strategy to ensure those investments don't replicate the colonial patterns that have historically harmed Indigenous communities — the very communities whose lands host many CDR projects.</p>
+                        <p>The work combined a literature review of UNDRIP, TRC Calls to Action, and Deloitte's 2023 Indigenous CDR report with direct consultations: two RISE Consulting coalition workshops (30+ participants from CDR startups, banks, and energy companies) and personal interviews with Indigenous engagement professionals at OCNI and First Nations Economic Development.</p>
+                        <p>The resulting strategy gave MaRS a three-part roadmap — build awareness across coalition members, enable ongoing relationships with tribal councils and Indigenous consultancies, and screen startups rigorously for genuine engagement before investment. Case studies from HydroOne, Wood Fibre LNG, and Enoch First Nation's solar farm showed what successful engagement looks like in practice.</p>
+                    </div>
+                    <div class="card-findings">
+                        <p class="findings-label">Key Insights</p>
+                        <ul class="findings-list">
+                            <li>Of 31 countries holding 70% of the world's tropical forests, only 6 officially recognize Indigenous communities' rights to carbon — a systemic legitimacy risk for CDR globally</li>
+                            <li>First Nations receive up to 100 engagement requests per day; shared platforms matter more than individual outreach</li>
+                            <li>Meaningful consultation doesn't just de-risk projects — it adds capital, ecological knowledge, and cost-effective solutions (HydroOne, Wood Fibre LNG, Enoch Nation)</li>
+                            <li>MaRS' DEIJR screening criteria were an industry-first, but most portfolio startups remained at early outreach stages at time of writing</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 3: FTAC Materiality -->
+        <div class="card">
+            <div class="card-header" onclick="toggleCard(this.parentElement)">
+                <div class="card-meta">
+                    <p class="card-org">York Sustainable Enterprise Consulting · Food Trucks Association of Canada</p>
+                    <p class="card-title">End-to-End Materiality Assessment for Canada's Food Truck Industry</p>
+                </div>
+                <span class="card-date">2023–2024</span>
+                <div class="card-toggle">
+                    <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <line x1="6.5" y1="0" x2="6.5" y2="13"/>
+                        <line x1="0" y1="6.5" x2="13" y2="6.5"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="card-content">
+                    <div class="card-description">
+                        <p>FTAC — Canada's first non-profit association for food trucks — needed a materiality assessment to understand where ESG risk and opportunity actually lived in their 9,400-member industry. We conducted a double materiality assessment aligned with GRI standards and UN SDGs, surveying 600+ stakeholders across six groups: academics, non-profits, consumers, government, suppliers, and food truck operators.</p>
+                        <p>The process required real fieldwork — interviewing Ministry of Agriculture officials, National Farmers Union representatives, and a sustainability researcher at the University of Leiden, while also reaching 1,300+ industry participants through social media. Around 50 usable responses shaped the final double materiality matrix.</p>
+                        <p>The report concluded with a full ESG reporting roadmap for FTAC: material topic rankings with GRI standard alignments, recommended targets with timelines, and an 8-step implementation plan. The gap between internal stakeholders (food trucks) and external ones (government, NGOs) — particularly on emissions — was a central strategic finding.</p>
+                    </div>
+                    <div class="card-findings">
+                        <p class="findings-label">Key Insights</p>
+                        <ul class="findings-list">
+                            <li>Food safety, health & nutrition, and food security rated highest across all groups — food trucks are already strong here</li>
+                            <li>Emissions ranked low internally because small businesses aren't yet regulated — but regulation is coming and proactive measures are needed now</li>
+                            <li>Supply chain transparency gap: most food trucks have no direct relationship with farmers; wholesalers are an invisible intermediary with no sustainability accountability</li>
+                            <li>Food wastage in Canadian food trucks runs at ~40% — the most actionable near-term environmental lever</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 4: Play Forever -->
+        <div class="card">
+            <div class="card-header" onclick="toggleCard(this.parentElement)">
+                <div class="card-meta">
+                    <p class="card-org">York Sustainable Enterprise Consulting · Play Forever</p>
+                    <p class="card-title">Sustainable Supply Chain Recommendations for Merchandise E-Commerce Launch</p>
+                </div>
+                <span class="card-date">2023–2024</span>
+                <div class="card-toggle">
+                    <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <line x1="6.5" y1="0" x2="6.5" y2="13"/>
+                        <line x1="0" y1="6.5" x2="13" y2="6.5"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="card-content">
+                    <div class="card-description">
+                        <p>Play Forever was launching an e-commerce merchandise operation and needed to make sustainability decisions across a complex supply chain — from fabric sourcing to final delivery — without sacrificing cost, customization, or variety. The brief was to make the decision-making legible, not just principled.</p>
+                        <p>We mapped five supply chain steps (sourcing, printing, packaging, warehousing, last-mile delivery), assessed their GHG emissions profiles and reduction potential, and benchmarked the incumbent supplier (Gildan) against three alternatives across five criteria: sustainability factor, cost, customization, brand enhancement, and variety of apparel.</p>
+                        <p>The recommendation: Ethical Swag (certified B Corp, highest supply chain transparency) for sourcing; EcoEnclose or Pack Mojo for packaging; GoBolt or Sendit Courier for last-mile delivery in the GTA. The analysis showed that the highest GHG reduction opportunities sit at the two ends of the chain — sourcing and last-mile delivery — where supplier choice is most consequential.</p>
+                    </div>
+                    <div class="card-findings">
+                        <p class="findings-label">Key Insights</p>
+                        <ul class="findings-list">
+                            <li>Sourcing and last-mile delivery carry both the highest GHG emissions and the highest reduction potential — the two most important supplier decisions</li>
+                            <li>Gildan meets baseline sustainability criteria but lacks the supply chain transparency needed for credible ESG claims</li>
+                            <li>Ethical Swag (Canadian B Corp) offers the highest emission reduction capacity while maintaining procurement ease and cost competitiveness</li>
+                            <li>Mainstream shippers (Canada Post, DHL) disclose ESG targets but offer only partial EV delivery — specialized couriers like GoBolt are more credible for last-mile decarbonization</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 5: B Corp -->
+        <div class="card">
+            <div class="card-header" onclick="toggleCard(this.parentElement)">
+                <div class="card-meta">
+                    <p class="card-org">Independent Research · Vancouver</p>
+                    <p class="card-title">B Corp Readiness Assessment — Vancouver Independent Coffee Businesses</p>
+                </div>
+                <span class="card-date">Feb 2026</span>
+                <div class="card-toggle">
+                    <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <line x1="6.5" y1="0" x2="6.5" y2="13"/>
+                        <line x1="0" y1="6.5" x2="13" y2="6.5"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="card-content">
+                    <div class="card-description">
+                        <p>B Corp Version 6 (April 2025) raised the bar significantly, particularly in environmental measurement and governance disclosure. I assessed five independently-owned Vancouver coffee roasters against the new standards using publicly available information only — with Ethical Bean Coffee (an existing certified B Corp) as the benchmark.</p>
+                        <p>The methodology used a requirements-based gap analysis across five BIA impact topics (Environment, Community, Workers, Customers, Governance), weighted for the small food and beverage sector. Evidence was ranked by credibility: third-party certifications weighted highest, self-reported claims lowest.</p>
+                        <p>The assessment revealed a consistent pattern: strong sourcing philosophies, weak documentation. Workers and Governance scored lowest across all five businesses. Modus Coffee stood out for its deliberate rejection of certifications it considers greenwashing — a defensible stance that nonetheless fails BIA evidentiary requirements without alternative data to back it up.</p>
+                    </div>
+                    <div class="card-findings">
+                        <p class="findings-label">Key Insights</p>
+                        <ul class="findings-list">
+                            <li>Workers is the weakest category across the board — none of the five businesses publicly disclose wages, benefits, or safety policies</li>
+                            <li>Most businesses already practice what B Corp requires; the gap is documentation, not intent — a faster path to certification than it appears</li>
+                            <li>East Van Roasters leads in Community due to its social enterprise model for marginalized women — a genuine differentiator under Version 6's strengthened DEI requirements</li>
+                            <li>Version 6 phases requirements over Years 0, 3, and 5 — a multi-year roadmap is more practical than pursuing full certification at once</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 6: Canada Games -->
+        <div class="card">
+            <div class="card-header" onclick="toggleCard(this.parentElement)">
+                <div class="card-meta">
+                    <p class="card-org">Canada Games Council · Corporate Sustainability Intern</p>
+                    <p class="card-title">Sustainability Action Plan Communication Strategy & Grant Writing</p>
+                </div>
+                <span class="card-date">Oct – Dec 2023</span>
+                <div class="card-toggle">
+                    <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <line x1="6.5" y1="0" x2="6.5" y2="13"/>
+                        <line x1="0" y1="6.5" x2="13" y2="6.5"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="card-content">
+                    <div class="card-description">
+                        <p>The Canada Games Council is the governing body for the Canada Games — a national multi-sport event touching millions of Canadians. During my internship, I focused on two interconnected areas: communicating the Council's new Sustainability Action Plan externally, and securing funding to implement its programs.</p>
+                        <p>I designed the communication strategy for the Sustainability Action Plan, aligning it with the UN SDGs and other ESG frameworks to ensure the Council's commitments were legible to diverse stakeholders — government bodies, sponsors, athletes, and the public. I also drafted grant applications valued at $200,000 to fund ESG program implementation with direct impact on 2 million+ Canadians.</p>
+                        <p>On the governance side, I conducted policy reviews with 6+ department heads to ensure organizational compliance with EDII (Equity, Diversity, Inclusion, and Indigenization) Audit recommendations — translating audit findings into actionable departmental steps.</p>
+                    </div>
+                    <div class="card-findings">
+                        <p class="findings-label">Key Results</p>
+                        <ul class="findings-list">
+                            <li>$200,000 in grant applications drafted for ESG programs with potential reach of 2 million+ Canadians</li>
+                            <li>Sustainability Action Plan communication strategy aligned with UN SDGs and major ESG frameworks</li>
+                            <li>EDII compliance reviews conducted with 6+ department heads</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+</div>
+
+<hr class="section-divider">
+
+<!-- ── Contact ── -->
+<div class="wrapper">
+<section id="contact">
+    <p class="section-label">Say Hello</p>
+    <div class="contact-grid">
+        <div class="contact-text">
+            <p>
+                I'm looking for roles at the intersection of sustainability strategy, client success, and ESG implementation — organizations where the work is serious and the commitment to impact is genuine. If that sounds like you, I'd love to connect.
+            </p>
+            <p>
+                I'm also happy to talk to anyone working on climate strategy, carbon markets, responsible supply chains, EPR policy, or reconciliation and ESG. These conversations make the work better.
+            </p>
+        </div>
+        <ul class="contact-links">
+            <li><span class="link-label">Get in touch</span></li>
+            <li>
+                <a href="mailto:menkaahlawat00@gmail.com">
+                    menkaahlawat00@gmail.com
+                    <svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M1.5 9.5L9.5 1.5M9.5 1.5H3.5M9.5 1.5V7.5"/>
+                    </svg>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.linkedin.com/in/menkaahlawat00" target="_blank" rel="noopener">
+                    LinkedIn
+                    <svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M1.5 9.5L9.5 1.5M9.5 1.5H3.5M9.5 1.5V7.5"/>
+                    </svg>
+                </a>
+            </li>
+            <li>
+                <a href="tel:+16479286097">
+                    +1 (647) 928 6097
+                </a>
+            </li>
+        </ul>
+    </div>
+</section>
+</div>
+
+<hr class="section-divider">
+
+<footer>
+    <p>Menka Ahlawat &nbsp;·&nbsp; Vancouver, BC</p>
+    <p>2026</p>
+</footer>
+
+<script>
+    function toggleCard(card) {
+        const isOpen = card.classList.contains('open');
+        // Close all open cards
+        document.querySelectorAll('.card.open').forEach(c => c.classList.remove('open'));
+        // Open the clicked one if it wasn't already open
+        if (!isOpen) card.classList.add('open');
+    }
+</script>
+
+</body>
+</html>
